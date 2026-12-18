@@ -12,6 +12,9 @@ vim.pack.add({
 
   -- render-markdown: inline rendering in Neovim buffer
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
+
+  -- vim-table-mode: on-demand table column alignment (toggle, not auto-format)
+  'https://github.com/dhruvasagar/vim-table-mode',
 })
 
 vim.g.mkdp_filetypes = { 'markdown' }
@@ -23,5 +26,6 @@ require('render-markdown').setup({
 vim.keymap.set('n', '<leader>mp', '<cmd>MarkdownPreview<cr>', { desc = 'Markdown Preview (browser)' })
 vim.keymap.set('n', '<leader>ms', '<cmd>MarkdownPreviewStop<cr>', { desc = 'Markdown Preview Stop' })
 vim.keymap.set('n', '<leader>mr', '<cmd>RenderMarkdown toggle<cr>', { desc = 'Markdown Render (inline)' })
+vim.keymap.set('n', '<leader>mt', '<cmd>TableModeToggle<cr>', { desc = 'Markdown Table Mode' })
 
 -- vim: ts=2 sts=2 sw=2 et

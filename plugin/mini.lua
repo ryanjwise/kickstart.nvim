@@ -52,7 +52,7 @@ statusline.setup({
     active = function()
       local mode, mode_hl = statusline.section_mode({ trunc_width = 120 })
       local diagnostics = statusline.section_diagnostics({ trunc_width = 75 })
-      local location = '%2l:%-2v'
+      local location = '%2l:%-2v %p%%'
 
       return statusline.combine_groups({
         { hl = mode_hl, strings = { mode } },

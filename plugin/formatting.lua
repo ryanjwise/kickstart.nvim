@@ -42,7 +42,6 @@ require('conform').setup({
     jsonc = { 'prettier' },
     yaml = { 'prettier' },
     markdown = { 'prettier' },
-
     -- Python - runs isort then black
     python = { 'isort', 'black' },
 

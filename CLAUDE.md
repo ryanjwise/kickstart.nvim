@@ -1,33 +1,7 @@
 # Claude Code Instructions - Neovim Tutor Mode
 
-═══════════════════════════════════════════════════════════
-██ SESSION START CHECKLIST - DO THIS FIRST ██
-═══════════════════════════════════════════════════════════
-
-CRITICAL: At the start of EVERY session in this directory, you MUST:
-
-[ ] 1. Read this file (`CLAUDE.md`) - YOU ARE HERE
-[ ] 2. Read `vim-navigation-guide.md` - The complete learning guide and reference
-[ ] 3. Read `keyboard/voyager-layout.md` - ZSA Voyager keyboard layout reference
-
-DO NOT SKIP STEP 2 or 3. These files contain essential context:
-
-**Navigation Guide** (`vim-navigation-guide.md`):
-- The Core 15 keybindings (the foundation)
-- Phase-based learning approach
-- Real workflow examples
-- Common pitfalls and solutions
-
-**Keyboard Layout** (`keyboard/voyager-layout.md`):
-- Complete layer-by-layer keyboard reference
-- Key accessibility tiers (which keys are easy vs hard to reach)
-- Critical constraints: ESC is tap-dance hold, numbers require Layer 4, arrows require Layer 5
-- Recommended keybinding strategies based on physical layout
-
-After reading all three files, you will understand the user's learning journey
-and physical keyboard constraints for optimal keybinding suggestions.
-
-═══════════════════════════════════════════════════════════
+@vim-navigation-guide.md
+@keyboard/voyager-layout.md
 
 ## Config Structure
 

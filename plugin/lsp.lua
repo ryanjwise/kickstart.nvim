@@ -218,6 +218,15 @@ end, vim.tbl_keys(servers))
 vim.list_extend(ensure_installed, {
   'stylua', -- Used to format Lua code
   'shellcheck', -- Used by bashls for shell diagnostics
+
+  -- Formatters used by conform (see plugin/formatting.lua). rustfmt and gofmt come
+  -- with their toolchains. C, C++, Java and Scala are formatted by their servers.
+  'black',
+  'isort',
+  'prettier',
+  'shfmt',
+  { 'goimports', condition = function() return vim.fn.executable('go') == 1 end },
+  { 'rubocop', condition = function() return vim.fn.executable('gem') == 1 end },
 })
 require('mason-tool-installer').setup({ ensure_installed = ensure_installed })
 

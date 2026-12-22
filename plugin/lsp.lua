@@ -157,17 +157,16 @@ vim.diagnostic.config({
 --  - settings (table): Override the default settings passed when initializing the server.
 --        For example, to see the options for `lua_ls`, you could go to: https://luals.github.io/wiki/settings/
 local servers = {
-  -- clangd = {},
-  -- gopls = {},
-  -- pyright = {},
-  -- rust_analyzer = {},
-  -- ... etc. See `:help lspconfig-all` for a list of all the pre-configured LSPs
-  --
-  -- Some languages (like typescript) have entire language plugins that can be useful:
-  --    https://github.com/pmizio/typescript-tools.nvim
-  --
-  -- But for many setups, the LSP (`ts_ls`) will work just fine
-  -- ts_ls = {},
+  -- See `:help lspconfig-all` for a list of all the pre-configured LSPs
+  bashls = {}, -- Shell
+  clangd = {}, -- C and C++
+  gopls = {}, -- Go
+  jdtls = {}, -- Java
+  metals = {}, -- Scala (not in Mason: install with `cs install metals`)
+  pyright = {}, -- Python
+  ruby_lsp = {}, -- Ruby
+  rust_analyzer = {}, -- Rust
+  ts_ls = {}, -- JavaScript and TypeScript
 
   lua_ls = {
     -- cmd = { ... },
@@ -185,6 +184,24 @@ local servers = {
   },
 }
 
+-- Some servers need a program that Mason can't provide. Skip them on machines that
+-- don't have it, so there are no install or startup errors. Once the program is
+-- installed, restarting Neovim picks the server up.
+local requires = {
+  bashls = 'npm',
+  gopls = 'go',
+  jdtls = 'java',
+  metals = 'metals',
+  pyright = 'npm',
+  ruby_lsp = 'gem',
+  ts_ls = 'npm',
+}
+for name, program in pairs(requires) do
+  if vim.fn.executable(program) == 0 then
+    servers[name] = nil
+  end
+end
+
 -- Ensure the servers and tools above are installed
 --
 -- To check the current status of installed tools and/or manually install
@@ -195,9 +212,12 @@ local servers = {
 --
 -- You can add other tools here that you want Mason to install
 -- for you, so that they are available from within Neovim.
-local ensure_installed = vim.tbl_keys(servers or {})
+local ensure_installed = vim.tbl_filter(function(name)
+  return name ~= 'metals' -- Not in Mason's registry
+end, vim.tbl_keys(servers))
 vim.list_extend(ensure_installed, {
   'stylua', -- Used to format Lua code
+  'shellcheck', -- Used by bashls for shell diagnostics
 })
 require('mason-tool-installer').setup({ ensure_installed = ensure_installed })
 

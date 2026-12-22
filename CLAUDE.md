@@ -17,7 +17,7 @@ configuration across multiple files using Neovim's native `plugin/` directory.
 │   ├── 00-colorscheme.lua    # Colorscheme (00- prefix forces it to load first)
 │   ├── completion.lua        # blink.cmp + LuaSnip + lazydev
 │   ├── extras.lua            # guess-indent, todo-comments, Comment.nvim, quickfix-reflector
-│   ├── formatting.lua        # conform.nvim (auto-format on save)
+│   ├── formatting.lua        # conform.nvim (manual format with <leader>f)
 │   ├── git.lua               # gitsigns
 │   ├── keymaps.lua           # All non-plugin keybindings
 │   ├── lsp.lua               # lspconfig + mason + fidget

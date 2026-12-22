@@ -57,7 +57,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
     map('gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
 
     -- Find references for the word under your cursor.
-    map('gr', require('telescope.builtin').lsp_references, '[G]oto [R]eferences')
+    --  nowait: Neovim has built-in grn, gra, grr, etc. Without it, gr pauses for 'timeoutlen'.
+    vim.keymap.set('n', 'gr', require('telescope.builtin').lsp_references, { buffer = event.buf, nowait = true, desc = 'LSP: [G]oto [R]eferences' })
 
     -- Jump to the implementation of the word under your cursor.
     --  Useful when your language has ways of declaring types without an actual implementation.

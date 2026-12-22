@@ -23,6 +23,9 @@ treesitter.install({ 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', '
 -- If another language indents weirdly, try adding it here.
 local regex_indent = { ruby = true }
 
+-- These use lua/jsx_indent.lua, which copes with half-typed code
+local jsx_indent = { javascript = true, tsx = true }
+
 ---@param buf integer
 ---@param language string
 local function try_attach(buf, language)
@@ -38,6 +41,10 @@ local function try_attach(buf, language)
 
   if regex_indent[language] then
     vim.bo[buf].syntax = 'ON'
+  elseif jsx_indent[language] then
+    vim.bo[buf].indentexpr = "v:lua.require'jsx_indent'.expr()"
+    -- Also reindent on `>`, so closing tags line up as you finish typing them
+    vim.bo[buf].indentkeys = vim.bo[buf].indentkeys .. ',<>>'
   elseif vim.treesitter.query.get(language, 'indents') then
     vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
   end

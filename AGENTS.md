@@ -54,6 +54,8 @@ configuration across multiple files using Neovim's native `plugin/` directory.
 │   ├── neo-tree.lua          # neo-tree file browser
 │   ├── treesitter.lua        # nvim-treesitter
 │   └── which-key.lua         # which-key popup keybind hints
+├── lua/jsx_indent.lua        # JSX/TSX indentation that copes with half-typed code
+├── after/queries/            # Additions to treesitter indent rules (JS/TS/JSX)
 ├── nvim-pack-lock.json       # Plugin lockfile (commit to version control)
 ├── vim-navigation-guide.md   # Learning guide (symlink)
 ├── keyboard/                 # Keyboard layout reference (symlink)

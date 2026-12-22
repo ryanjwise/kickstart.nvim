@@ -168,6 +168,12 @@ local servers = {
   rust_analyzer = {}, -- Rust
   ts_ls = {}, -- JavaScript and TypeScript
 
+  -- Config files
+  dockerls = {}, -- Dockerfile
+  jsonls = {}, -- JSON
+  taplo = {}, -- TOML
+  yamlls = {}, -- YAML
+
   lua_ls = {
     -- cmd = { ... },
     -- filetypes = { ... },
@@ -189,12 +195,15 @@ local servers = {
 -- installed, restarting Neovim picks the server up.
 local requires = {
   bashls = 'npm',
+  dockerls = 'npm',
   gopls = 'go',
   jdtls = 'java',
+  jsonls = 'npm',
   metals = 'metals',
   pyright = 'npm',
   ruby_lsp = 'gem',
   ts_ls = 'npm',
+  yamlls = 'npm',
 }
 for name, program in pairs(requires) do
   if vim.fn.executable(program) == 0 then
